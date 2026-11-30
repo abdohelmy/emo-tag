@@ -700,16 +700,18 @@ window.AUDIO_EXAMPLES = [
       "text": "A woman speaks about people looking."
      },
      {
-      "start": 2,
-      "end": null,
+      "start": 2.08,
+      "end": 3.08,
       "emotion": "anger",
-      "text": "I don't care"
+      "text": "I don't care",
+      "timingSource": "Audio-Reasoner"
      },
      {
-      "start": 3,
-      "end": null,
+      "start": 3.08,
+      "end": 4.08,
       "emotion": "anger",
-      "text": "I don't care!"
+      "text": "I don't care!",
+      "timingSource": "Audio-Reasoner"
      }
     ],
     "hit": true

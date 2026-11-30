@@ -76,7 +76,7 @@
     });
   }
   function timing(s) {
-    return f2(s.start) + (s.end == null ? '' : '–' + f2(s.end)) + ' s';
+    return f2(s.start) + (s.end == null ? '' : '–' + f2(s.end)) + ' s' + (s.timingSource ? ' (' + s.timingSource + ' timing)' : '');
   }
   function spanLine(s, k) {
     var long = s.tone.length > 230;
