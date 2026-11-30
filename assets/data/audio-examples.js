@@ -318,15 +318,57 @@ window.AUDIO_EXAMPLES = [
    },
    {
     "name": "Audio-Flamingo-Next-Think",
-    "predicted": [],
+    "predicted": [
+     "neutral",
+     "sadness"
+    ],
     "kind": "output",
-    "output": "The first two short lines come from Male 1: around <t>0–1</t> he exclaims “Oh no” neutrally, then immediately follows with “That’s not” also neutrally (<t>2–3</t>). The longer emotional exchange belongs to Female Speaker 1: starting near <t>4–5</t>, she begins “I’m sorry, Chandler…”, shifts into describing his sweetness and her reluctance to hurt him (<t>5–7</t>) before cutting herself off mid-thought, conveying sadness/regret throughout. After that point up through roughly <t>8</t>, there is no further dialogue—the scene ends in silence without additional speakers or new emotions."
+    "output": "The first two short lines come from Male 1: around <t>0–1</t> he exclaims “Oh no” neutrally, then immediately follows with “That’s not” also neutrally (<t>2–3</t>). The longer emotional exchange belongs to Female Speaker 1: starting near <t>4–5</t>, she begins “I’m sorry, Chandler…”, shifts into describing his sweetness and her reluctance to hurt him (<t>5–7</t>) before cutting herself off mid-thought, conveying sadness/regret throughout. After that point up through roughly <t>8</t>, there is no further dialogue—the scene ends in silence without additional speakers or new emotions.",
+    "spans": [
+     {
+      "start": 0,
+      "end": 1,
+      "emotion": "neutral",
+      "text": "Oh no"
+     },
+     {
+      "start": 2,
+      "end": 3,
+      "emotion": "neutral",
+      "text": "That’s not"
+     },
+     {
+      "start": 4,
+      "end": 7,
+      "emotion": "sadness",
+      "text": "She apologizes to Chandler and describes her reluctance to hurt him."
+     }
+    ],
+    "hit": true
    },
    {
     "name": "Audio-Reasoner",
-    "predicted": [],
+    "predicted": [
+     "frustration",
+     "sadness"
+    ],
     "kind": "output",
-    "output": "Utterance 1:\n- Spoken words: \"Oh no no no. That's not. No no no.\"\n- Start time: 0.00 seconds\n- End time: 3.08 seconds\n- Speaker's emotion: Frustration, possibly annoyance or disbelief.\n\nUtterance 2:\n- Spoken words: \"I'm sorry, Chandler. You know, you are such a sweet guy and I-I don't want to hurt you.\"\n- Start time: 3.08 seconds\n- End time: 8.08 seconds\n- Speaker's emotion: Sadness, regret, and a desire to avoid hurting the person named Chandler.\n\n[Analysis and repeated emotion labels omitted.]\n\nFinal Utterance Breakdown:\n\n*   Utterance 1: \"Oh no no no. That's not. No no no.\" - Frustration, Annoyance, Disbelief (0:00 - 0:08)\n*   Utterance 2: \"I'm sorry, Chandler. You know, you are such a sweet guy and I-I don't want to hurt you.\" - Sadness, Regret, Fear, Disappointment (0:08 - 0:16)\n\n[Truncated continuation omitted; generation reached the token limit.]"
+    "output": "Utterance 1:\n- Spoken words: \"Oh no no no. That's not. No no no.\"\n- Start time: 0.00 seconds\n- End time: 3.08 seconds\n- Speaker's emotion: Frustration, possibly annoyance or disbelief.\n\nUtterance 2:\n- Spoken words: \"I'm sorry, Chandler. You know, you are such a sweet guy and I-I don't want to hurt you.\"\n- Start time: 3.08 seconds\n- End time: 8.08 seconds\n- Speaker's emotion: Sadness, regret, and a desire to avoid hurting the person named Chandler.\n\n[Analysis and repeated emotion labels omitted.]\n\nFinal Utterance Breakdown:\n\n*   Utterance 1: \"Oh no no no. That's not. No no no.\" - Frustration, Annoyance, Disbelief (0:00 - 0:08)\n*   Utterance 2: \"I'm sorry, Chandler. You know, you are such a sweet guy and I-I don't want to hurt you.\" - Sadness, Regret, Fear, Disappointment (0:08 - 0:16)\n\n[Truncated continuation omitted; generation reached the token limit.]",
+    "spans": [
+     {
+      "start": 0,
+      "end": 3.08,
+      "emotion": "frustration",
+      "text": "Oh no no no. That's not. No no no."
+     },
+     {
+      "start": 3.08,
+      "end": 8.08,
+      "emotion": "sadness",
+      "text": "I'm sorry, Chandler. You know, you are such a sweet guy and I-I don't want to hurt you."
+     }
+    ],
+    "hit": true
    }
   ]
  },
@@ -644,15 +686,62 @@ window.AUDIO_EXAMPLES = [
    },
    {
     "name": "Audio-Flamingo-Next-Think",
-    "predicted": [],
+    "predicted": [
+     "neutral",
+     "anger"
+    ],
     "kind": "output",
-    "output": "[0–1] A woman speaks neutrally about people looking.\n<t>2</t> A man says \"I don't care\" angrily.\n<t>3</t> The same male voice repeats \"I don't care!\" more intensely, still angry."
+    "output": "[0–1] A woman speaks neutrally about people looking.\n<t>2</t> A man says \"I don't care\" angrily.\n<t>3</t> The same male voice repeats \"I don't care!\" more intensely, still angry.",
+    "spans": [
+     {
+      "start": 0,
+      "end": 1,
+      "emotion": "neutral",
+      "text": "A woman speaks about people looking."
+     },
+     {
+      "start": 2,
+      "end": null,
+      "emotion": "anger",
+      "text": "I don't care"
+     },
+     {
+      "start": 3,
+      "end": null,
+      "emotion": "anger",
+      "text": "I don't care!"
+     }
+    ],
+    "hit": true
    },
    {
     "name": "Audio-Reasoner",
-    "predicted": [],
+    "predicted": [
+     "neutral"
+    ],
     "kind": "output",
-    "output": "Utterance 1: \"People are looking.\"\n- Spoken words: \"People are looking.\"\n- Start time: 0.00 seconds\n- End time: 2.08 seconds\n- Speaker's emotion: neutral\n\nUtterance 2: \"I don't care.\"\n- Spoken words: \"I don't care.\"\n- Start time: 2.08 seconds\n- End time: 3.08 seconds\n- Speaker's emotion: neutral\n\nUtterance 3: \"I don't care.\"\n- Spoken words: \"I don't care.\"\n- Start time: 3.08 seconds\n- End time: 4.08 seconds\n- Speaker's emotion: neutral\n\nThe speaker repeats the phrase \"I don't care\" twice. The first time, the speaker's emotion is neutral. The second time, the speaker's emotion is also neutral. There is no change in emotion. The speaker's tone is consistent throughout the audio clip. There is no indication of any other emotion like happiness, sadness, anger, surprise, fear, disgust, or frustration. The speaker's tone is flat and unemotional. The speaker is simply stating a fact or expressing a lack of concern.\n\n[Repeated continuation omitted; generation reached the token limit.]"
+    "output": "Utterance 1: \"People are looking.\"\n- Spoken words: \"People are looking.\"\n- Start time: 0.00 seconds\n- End time: 2.08 seconds\n- Speaker's emotion: neutral\n\nUtterance 2: \"I don't care.\"\n- Spoken words: \"I don't care.\"\n- Start time: 2.08 seconds\n- End time: 3.08 seconds\n- Speaker's emotion: neutral\n\nUtterance 3: \"I don't care.\"\n- Spoken words: \"I don't care.\"\n- Start time: 3.08 seconds\n- End time: 4.08 seconds\n- Speaker's emotion: neutral\n\nThe speaker repeats the phrase \"I don't care\" twice. The first time, the speaker's emotion is neutral. The second time, the speaker's emotion is also neutral. There is no change in emotion. The speaker's tone is consistent throughout the audio clip. There is no indication of any other emotion like happiness, sadness, anger, surprise, fear, disgust, or frustration. The speaker's tone is flat and unemotional. The speaker is simply stating a fact or expressing a lack of concern.\n\n[Repeated continuation omitted; generation reached the token limit.]",
+    "spans": [
+     {
+      "start": 0,
+      "end": 2.08,
+      "emotion": "neutral",
+      "text": "People are looking."
+     },
+     {
+      "start": 2.08,
+      "end": 3.08,
+      "emotion": "neutral",
+      "text": "I don't care."
+     },
+     {
+      "start": 3.08,
+      "end": 4.08,
+      "emotion": "neutral",
+      "text": "I don't care."
+     }
+    ],
+    "hit": false
    }
   ]
  },
@@ -943,15 +1032,94 @@ window.AUDIO_EXAMPLES = [
    },
    {
     "name": "Audio-Flamingo-Next-Think",
-    "predicted": [],
+    "predicted": [
+     "neutral",
+     "amused",
+     "happiness"
+    ],
     "kind": "output",
-    "output": "The audio contains three spoken lines followed by laughter. First, a man calmly states “His name’s Pat” between about 0.5 s and 2.3 s (<t>0–2</t>), showing a neutral mood. Next, a woman playfully replies “Pat the dog” from roughly 2.7 s to 4.6 s (<t>3–5</t>), sounding amused and light‑hearted. Finally, a burst of loud, joyous laughter erupts starting around 5.8 s and ending just after 9.0 s (<t>6–9</t>), conveying strong happiness and excitement. After the laughter fades, no more speech is heard until the abrupt electronic buzz at ~10 s."
+    "output": "The audio contains three spoken lines followed by laughter. First, a man calmly states “His name’s Pat” between about 0.5 s and 2.3 s (<t>0–2</t>), showing a neutral mood. Next, a woman playfully replies “Pat the dog” from roughly 2.7 s to 4.6 s (<t>3–5</t>), sounding amused and light‑hearted. Finally, a burst of loud, joyous laughter erupts starting around 5.8 s and ending just after 9.0 s (<t>6–9</t>), conveying strong happiness and excitement. After the laughter fades, no more speech is heard until the abrupt electronic buzz at ~10 s.",
+    "spans": [
+     {
+      "start": 0.5,
+      "end": 2.3,
+      "emotion": "neutral",
+      "text": "His name’s Pat"
+     },
+     {
+      "start": 2.7,
+      "end": 4.6,
+      "emotion": "amused",
+      "text": "Pat the dog"
+     },
+     {
+      "start": 5.8,
+      "end": 9,
+      "emotion": "happiness",
+      "text": "Laughter"
+     }
+    ],
+    "hit": true
    },
    {
     "name": "Audio-Reasoner",
-    "predicted": [],
+    "predicted": [
+     "neutral",
+     "surprise"
+    ],
     "kind": "output",
-    "output": "*   Utterance 1: \"His name's Pat.\"\n    *   Spoken words: \"His name's Pat.\"\n    *   Start time: 0:00\n    *   End time: 0:03\n    *   Speaker's emotion: neutral\n\n*   Utterance 2: \"Pat the dog.\"\n    *   Spoken words: \"Pat the dog.\"\n    *   Start time: 0:03\n    *   End time: 0:06\n    *   Speaker's emotion: neutral\n\n*   Utterance 3: \"Oh, I get it!\"\n    *   Spoken words: \"Oh, I get it!\"\n    *   Start time: 0:06\n    *   End time: 0:09\n    *   Speaker's emotion: surprise\n\n*   Utterance 4: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:09\n    *   End time: 0:12\n    *   Speaker's emotion: surprise\n\n*   Utterance 5: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:12\n    *   End time: 0:15\n    *   Speaker's emotion: surprise\n\n*   Utterance 6: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:15\n    *   End time: 0:18\n    *   Speaker's emotion: surprise\n\n*   Utterance 7: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:18\n    *   End time: 0:21\n    *   Speaker's emotion: surprise\n\n*   Utterance 8: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:21\n    *   End time: 0:24\n    *   Speaker's emotion: surprise\n\n[Incomplete ninth utterance omitted; generation reached the token limit.]"
+    "output": "*   Utterance 1: \"His name's Pat.\"\n    *   Spoken words: \"His name's Pat.\"\n    *   Start time: 0:00\n    *   End time: 0:03\n    *   Speaker's emotion: neutral\n\n*   Utterance 2: \"Pat the dog.\"\n    *   Spoken words: \"Pat the dog.\"\n    *   Start time: 0:03\n    *   End time: 0:06\n    *   Speaker's emotion: neutral\n\n*   Utterance 3: \"Oh, I get it!\"\n    *   Spoken words: \"Oh, I get it!\"\n    *   Start time: 0:06\n    *   End time: 0:09\n    *   Speaker's emotion: surprise\n\n*   Utterance 4: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:09\n    *   End time: 0:12\n    *   Speaker's emotion: surprise\n\n*   Utterance 5: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:12\n    *   End time: 0:15\n    *   Speaker's emotion: surprise\n\n*   Utterance 6: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:15\n    *   End time: 0:18\n    *   Speaker's emotion: surprise\n\n*   Utterance 7: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:18\n    *   End time: 0:21\n    *   Speaker's emotion: surprise\n\n*   Utterance 8: \"Pat the dog!\"\n    *   Spoken words: \"Pat the dog!\"\n    *   Start time: 0:21\n    *   End time: 0:24\n    *   Speaker's emotion: surprise\n\n[Incomplete ninth utterance omitted; generation reached the token limit.]",
+    "spans": [
+     {
+      "start": 0,
+      "end": 3,
+      "emotion": "neutral",
+      "text": "His name’s Pat."
+     },
+     {
+      "start": 3,
+      "end": 6,
+      "emotion": "neutral",
+      "text": "Pat the dog."
+     },
+     {
+      "start": 6,
+      "end": 9,
+      "emotion": "surprise",
+      "text": "Oh, I get it!"
+     },
+     {
+      "start": 9,
+      "end": 12,
+      "emotion": "surprise",
+      "text": "Pat the dog!"
+     },
+     {
+      "start": 12,
+      "end": 15,
+      "emotion": "surprise",
+      "text": "Pat the dog!"
+     },
+     {
+      "start": 15,
+      "end": 18,
+      "emotion": "surprise",
+      "text": "Pat the dog!"
+     },
+     {
+      "start": 18,
+      "end": 21,
+      "emotion": "surprise",
+      "text": "Pat the dog!"
+     },
+     {
+      "start": 21,
+      "end": 24,
+      "emotion": "surprise",
+      "text": "Pat the dog!"
+     }
+    ],
+    "hit": false
    }
   ]
  }

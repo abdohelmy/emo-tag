@@ -65,6 +65,9 @@
       player.play((e.clientX - r.left) / r.width * ex.duration);
     });
   }
+  function timing(s) {
+    return f2(s.start) + (s.end == null ? '' : '–' + f2(s.end)) + ' s';
+  }
   function spanLine(s, k) {
     var long = s.tone.length > 230;
     var tone = long ? '<span class="ax-tone" data-full="' + esc(s.tone) + '">' + esc(s.tone.slice(0, 200).replace(/\s+\S*$/, '')) + '… </span><button type="button" class="ax-more">more</button>' : esc(s.tone);
@@ -127,26 +130,32 @@
       var rows = '';
       ex.models.forEach(function (m) {
         var track = '';
-        if (m.kind === 'output') {
-          track = '<a class="ax-output-link" href="#' + ex.id + '-output-' + ex.models.indexOf(m) + '">Read timestamps and emotions in model output ↓</a>';
-        } else if (m.kind === 'label') {
+        if (m.kind === 'label') {
           track = '<div class="ax-span ax-span--whole" style="left:0;width:100%;background:' + col(m.answer) + '" title="One label for the whole recording">' + esc(m.answer) + ' · whole recording</div>';
         } else {
           var overlap = m.spans.some(function (a, x) { return m.spans.some(function (b, y) { return x < y && a.start < b.end && b.start < a.end; }); });
           m.spans.forEach(function (s, k) {
+            if (s.start >= ex.duration) return;
+            var point = s.end == null;
+            var width = point ? '4px' : ((Math.min(s.end, ex.duration) - s.start) / ex.duration * 100) + '%';
             var lane = overlap ? (k % 2 === 0 ? ' ax-span--top' : ' ax-span--bottom') : '';
-            track += '<div class="ax-span' + lane + '" data-start="' + s.start + '" data-end="' + s.end + '" style="left:' + (s.start / ex.duration * 100) + '%;width:' + ((Math.min(s.end, ex.duration) - s.start) / ex.duration * 100) + '%;background:' + col(s.emotion) + '" title="' +
-              esc(s.speaker + ' · ' + s.emotion + ' · ' + f2(s.start) + '–' + f2(s.end) + ' s — click to play') + '">' + esc(s.emotion) + '</div>';
+            track += '<div class="ax-span' + lane + '" data-start="' + s.start + '" data-end="' + (point ? s.start : s.end) + '" style="left:' + (s.start / ex.duration * 100) + '%;width:' + width + ';background:' + col(s.emotion) + (point ? ';padding:0' : '') + '" title="' +
+              esc(s.emotion + ' · ' + timing(s) + ' — click to play') + '">' + (point ? '' : esc(s.emotion)) + '</div>';
           });
         }
         var hit = typeof m.hit === 'boolean' ? '<span class="ax-hit ax-hit--' + (m.hit ? 'yes' : 'no') + '">' + (m.hit ? '✓ finds “' + esc(ex.gold) + '”' : '✗ misses “' + esc(ex.gold) + '”') + '</span>' : '';
-        rows += '<div class="ax-row"><div class="ax-lab">' + esc(m.name) + hit + '</div><div' + (m.kind === 'output' ? '' : ' class="ax-track"') + '>' + track + '</div></div>';
+        rows += '<div class="ax-row"><div class="ax-lab">' + esc(m.name) + hit + '</div><div class="ax-track">' + track + '</div></div>';
       });
       var outs = '';
       ex.models.forEach(function (m) {
         outs += '<article class="ax-out" id="' + ex.id + '-output-' + ex.models.indexOf(m) + '"><header><h4>' + esc(m.name) + '</h4><span class="ax-pred">' + m.predicted.map(function (e) { return '<span class="hv-emo" style="background:' + col(e) + '">' + esc(e) + '</span>'; }).join(' ') + '</span></header>';
         if (m.kind === 'output') {
-          outs += '<div class="ax-raw">' + esc(m.output) + '</div>';
+          outs += '<div class="ax-lines">' + m.spans.map(function (s) {
+            var playable = s.start < ex.duration;
+            var label = '<span class="tok tok--ts">' + timing(s) + '</span> ' + esc(s.text) + ' <span class="hv-emo" style="background:' + col(s.emotion) + '">' + esc(s.emotion) + '</span>';
+            if (!playable) return '<div class="ax-line">' + label + ' · beyond clip</div>';
+            return '<button type="button" class="ax-line" data-start="' + s.start + '" data-end="' + (s.end == null ? s.start : s.end) + '">' + label + '</button>';
+          }).join('') + '</div><details><summary>Original model output</summary><div class="ax-raw">' + esc(m.output) + '</div></details>';
         } else if (m.kind === 'label') {
           outs += '<details><summary>Model reasoning</summary>' + m.reasoning.split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
         } else {
@@ -164,7 +173,7 @@
         '<div class="ax-outs">' + outs + '</div>';
       player.bindButton($('.ax-play', box));
       $$('.ax-stage, .ax-track', box).forEach(function (el) { seekFrom(el, ex, player); });
-      $$('.ax-line', box).forEach(function (l) { l.addEventListener('click', function () { player.play(+l.getAttribute('data-start')); }); });
+      $$('.ax-line[data-start]', box).forEach(function (l) { l.addEventListener('click', function () { player.play(+l.getAttribute('data-start')); }); });
       wireMore(box);
       var head = $('.ax-head', box), time = $('.ax-time', box), bars = $$('.ax-bar', box);
       player.listeners.push(function (t, playing) {

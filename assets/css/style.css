@@ -642,7 +642,7 @@ i.is-dashed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, trans
 .ax-out h4 { margin: 0; font-size: .92rem; }
 .ax-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; line-height: 1.6; }
 .ax-out { scroll-margin-top: 6rem; }
-.ax-output-link { display: block; font-size: .8rem; padding: .4rem 0; }
+button.ax-line { display: block; width: 100%; text-align: left; color: inherit; background: transparent; }
 .ax-pred { display: inline-flex; gap: .3rem; font-family: var(--mono); font-size: .72rem; }
 .ax-lines { display: grid; gap: .5rem; font-family: var(--mono); font-size: .76rem; line-height: 1.7; }
 .ax-lines .tok { font-size: .72rem; padding: .05rem .3rem; }
