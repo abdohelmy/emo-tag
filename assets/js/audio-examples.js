@@ -149,8 +149,13 @@
             var point = s.end == null;
             var width = point ? '4px' : ((Math.min(s.end, ex.duration) - s.start) / ex.duration * 100) + '%';
             var lane = overlap ? (k % 2 === 0 ? ' ax-span--top' : ' ax-span--bottom') : '';
+            var caption = point ? '' : esc(s.emotion);
+            if (s.timingSource) {
+              lane += ' ax-span--timed';
+              caption += '<small>' + f2(s.start) + '–' + f2(s.end) + ' s</small>';
+            }
             track += '<div class="ax-span' + lane + '" data-start="' + s.start + '" data-end="' + (point ? s.start : s.end) + '" style="left:' + (s.start / ex.duration * 100) + '%;width:' + width + ';background:' + col(s.emotion) + (point ? ';padding:0' : '') + '" title="' +
-              esc(s.emotion + ' · ' + timing(s) + ' — click to play') + '">' + (point ? '' : esc(s.emotion)) + '</div>';
+              esc(s.emotion + ' · ' + timing(s) + ' — click to play') + '">' + caption + '</div>';
           });
         }
         var hit = typeof m.hit === 'boolean' ? '<span class="ax-hit ax-hit--' + (m.hit ? 'yes' : 'no') + '">' + (m.hit ? '✓ finds “' + esc(ex.gold) + '”' : '✗ misses “' + esc(ex.gold) + '”') + '</span>' : '';
@@ -213,6 +218,8 @@
       });
       chips.appendChild(b);
     });
-    select(0);
+    var initialClip = EX.findIndex(function (ex) { return location.hash === '#' + ex.id; });
+    select(Math.max(0, initialClip));
+    if (initialClip >= 0) chips.scrollIntoView({ block: 'center' });
   })();
 })();
