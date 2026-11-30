@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results — Finding Emotions Where They Belong (EMO-TAG)</title>
+<meta name="description" content="Results tables, ablations, figures, takeaways and limitations for EMO-TAG, transcribed from the paper.">
+<meta property="og:title" content="Finding Emotions Where They Belong: Masked Temporal Affective Grounding">
+<meta property="og:description" content="Audio emotion recognition reformulated as temporal affective grounding, with the M-TAG training objective and the EMO-TAG model.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/figures/fig1.png">
+<meta name="citation_title" content="Finding Emotions Where They Belong: Rethinking Audio Emotion Recognition through Masked Temporal Affective Grounding">
+<meta name="citation_author" content="Mohamed, Abdelrahman">
+<meta name="citation_author" content="Hansen, Lars Kai">
+<meta name="citation_author" content="Tan, Zheng-Hua">
+<meta name="citation_publication_date" content="2026/09/26">
+<meta name="citation_arxiv_id" content="2609.32804">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.32804">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234f46e5'/%3E%3Crect x='6' y='13' width='8' height='6' rx='2' fill='%23fff'/%3E%3Crect x='17' y='13' width='9' height='6' rx='2' fill='%23fbbf24'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Apply the saved / preferred theme before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body data-page="results">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="nav__brand" href="index.html" aria-label="EMO-TAG — overview">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>EMO-TAG</span>
+    </a>
+    <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks" aria-label="Pages">
+      <a href="index.html">Overview</a>
+      <a href="method.html">Method &amp; Data</a>
+      <a href="results.html" class="is-active" aria-current="page">Results</a>
+      <a href="experiments.html">Experiments</a>
+      <a href="index.html#bibtex">Cite</a>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--small btn--primary" href="https://arxiv.org/pdf/2609.32804" target="_blank" rel="noopener">Paper</a>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="pagehead"><div class="container">
+  <a class="pagehead__back" href="index.html">← Finding Emotions Where They Belong</a>
+  <h1>Results</h1>
+  <p>Benchmarks, ablations, and what they show.</p>
+</div></div>
+
+<section class="section" id="results">
+  <div class="container">
+    <h2><span class="num">01</span>Results</h2>
+    <p class="lead">Existing audio-language models often name a relevant emotion yet fail to place it on the right speech span. EMO-TAG narrows this grounding gap while also improving plain emotion recognition.</p>
+
+    <div class="glance">
+      <div class="glance__head">
+        <h3>At a glance</h3>
+        <div class="seg" id="glanceSeg" role="tablist" aria-label="Metric"></div>
+      </div>
+      <div class="bars" id="glanceBars"></div>
+      <p class="muted small" id="glanceNote"></p>
+    </div>
+
+    <h3>Tables</h3>
+    <div class="tabs" id="resultTabs" role="tablist" aria-label="Result tables"></div>
+    <div class="table-card">
+      <p class="table-caption" id="resultCaption"></p>
+      <div class="table-wrap" id="resultTable" tabindex="0"></div>
+      <p class="muted small">Best values are highlighted. ± is the sample standard deviation over three runs.</p>
+    </div>
+
+    <h3>Figures</h3>
+    <div class="fig-grid fig-grid--even">
+      <figure class="figure" data-zoom>
+        <img src="assets/figures/fig2.png" alt="Bar charts of average Emo-Hit accuracy and Emo-Duration F1 across context settings, comparing generated and refined tone for SFT, EMO-TAG without masking, and EMO-TAG with masking." loading="lazy" width="1235" height="461">
+        <figcaption><strong>Figure 2.</strong> Average performance across context settings. Bars compare generated tone and refined tone with full context; dashed lines show partial-context SFT settings. Only the full M-TAG objective outperforms emotion-only training.</figcaption>
+      </figure>
+      <figure class="figure" data-zoom>
+        <img src="assets/figures/fig3.png" alt="Three line charts of attention mass over training steps for Emo-TAG and SFT: on audio tokens, tone description tokens, and speech transcript tokens." loading="lazy" width="1205" height="388">
+        <figcaption><strong>Figure 3.</strong> Attention mass assigned to audio, tone-description, and speech-transcript tokens when predicting the first token of each emotion label during training. Attention to tone and transcript tokens stays similar, while Emo-TAG puts substantially more attention mass on audio tokens than vanilla SFT. <a href="experiments.html#exp=emotion-attention-mass">See the per-run curves →</a></figcaption>
+      </figure>
+      <figure class="figure" data-zoom>
+        <img src="assets/figures/fig5.png" alt="Confusion matrices on MELD and IEMOCAP for EmotionThinker, EMO-TAG with a Qwen2-Audio-Instruct backbone, and EMO-TAG with a Qwen2.5-Omni backbone." loading="lazy" width="1231" height="1097">
+        <figcaption><strong>Figure 5.</strong> Confusion matrices for MELD (top) and IEMOCAP (bottom), comparing EMO-TAG with Qwen2-Audio-Instruct and Qwen2.5-Omni backbones against EmotionThinker, averaged over the Original and Refined sets. For IEMOCAP, the red squares mark the five shared emotion classes, with their Hit Accuracy and UAR in red. EmotionThinker tends to favor frequent classes (neutral in MELD, sadness in IEMOCAP), while EMO-TAG is more balanced across classes.</figcaption>
+      </figure>
+      <figure class="figure" data-zoom>
+        <img src="assets/figures/fig4.png" alt="Line charts showing the effect of context masking probability on MME-Emotion, MELD single-span, IEMOCAP single-span, and multi-span benchmarks." loading="lazy" width="1190" height="1241">
+        <figcaption><strong>Figure 4.</strong> Effect of the context-masking probability <em>p</em> ∈ {0, 0.2, 0.5, 0.7, 1} across benchmarks; <em>p</em> = 0 disables masking. The paper uses <em>p</em> = 1.</figcaption>
+      </figure>
+    </div>
+
+    <div class="cards cards--4 takeaways">
+      <article class="card"><h4>Recognition ≠ grounding</h4><p>Baselines frequently recover a relevant emotion while scoring much lower on Emotion-Duration F1 — they are not attending to the correct speech span.</p></article>
+      <article class="card"><h4>More context is not always better</h4><p>In the context ablation, emotion-only supervision was second only to the full objective, while full-context SFT with the original generated tone performed worst.</p></article>
+      <article class="card"><h4>Supervised learning has headroom</h4><p>A preliminary GRPO run after SFT gave only modest gains; the masked supervised objective improved far more.</p></article>
+      <article class="card"><h4>More balanced across emotions</h4><p>Against EmotionThinker on the same Qwen2.5-Omni backbone, EMO-TAG has higher UAR on every MELD set and on MME-Emotion Wild and Lab, while EmotionThinker is better on MME-Emotion Noise and slightly more accurate on MELD-Original. IEMOCAP is not directly comparable (see Table 5 and Figure 5).</p></article>
+    </div>
+
+    <details class="details">
+      <summary>Limitations</summary>
+      <p>The training data are imbalanced: in MELD, neutral accounts for about 42% of training samples versus 3% for fear, and filtering preserves much of this imbalance. Tone descriptions were not manually verified. The work focuses on eight basic emotions; extending to finer-grained label sets is left for future work.</p>
+    </details>
+  </div>
+</section>
+
+<nav class="pager" aria-label="Page navigation"><div class="container">
+  <a class="pager__link" href="method.html"><span>← Previous</span><strong>Method &amp; Data</strong></a>
+  <a class="pager__link pager__link--next" href="experiments.html"><span>Next →</span><strong>Experiments</strong></a>
+</div></nav>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>Finding Emotions Where They Belong · Aalborg University · Technical University of Denmark · Pioneer Centre for AI</p>
+    <a href="#main" class="btn btn--small">Back to top ↑</a>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged figure">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
+  <img id="lightboxImg" alt="">
+  <p id="lightboxCap"></p>
+</dialog>
+<dialog class="lightbox xp-dialog" id="xpDialog" aria-label="Enlarged chart">
+  <button class="lightbox__close" id="xpDlgClose" aria-label="Close">×</button>
+  <h3 id="xpDlgTitle"></h3>
+  <p class="muted small" id="xpDlgSub"></p>
+  <div id="xpDlgBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
