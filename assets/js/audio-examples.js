@@ -15,7 +15,7 @@
   /* one shared rule: only one clip plays at a time */
   var players = [];
   function Player(ex) {
-    var self = this, audio = null, raf = 0;
+    var self = this, audio = null, raf = 0, finish = null;
     this.ex = ex; this.listeners = []; this.buttons = [];
     function ensure() {
       if (audio) return audio;
@@ -25,13 +25,23 @@
       audio.addEventListener('play', function () { tick(); });
       return audio;
     }
-    function tick() { self.emit(audio.currentTime, true); raf = requestAnimationFrame(tick); }
+    function tick() {
+      if (audio.paused) return;
+      if (finish != null && audio.currentTime >= finish) {
+        audio.pause();
+        audio.currentTime = finish;
+        return;
+      }
+      self.emit(audio.currentTime, true);
+      raf = requestAnimationFrame(tick);
+    }
     this.emit = function (t, playing) {
       self.buttons.forEach(function (b) { b.innerHTML = playing ? PAUSE : PLAY; b.setAttribute('aria-label', playing ? 'Pause' : 'Play clip'); });
       self.listeners.forEach(function (fn) { fn(t, playing); });
     };
     this.toggle = function () { var a = ensure(); if (a.paused) self.play(); else a.pause(); };
-    this.play = function (from) {
+    this.play = function (from, end) {
+      finish = end > from ? Math.min(end, ex.duration) : null;
       var a = ensure();
       players.forEach(function (p) { if (p !== self) p.pause(); });
       if (from != null) a.currentTime = Math.max(0, Math.min(ex.duration - 0.05, from));
@@ -60,7 +70,7 @@
   function seekFrom(el, ex, player) {
     el.addEventListener('click', function (e) {
       var sp = e.target.closest ? e.target.closest('[data-start]') : null;
-      if (sp) { player.play(+sp.getAttribute('data-start')); return; }
+      if (sp) { player.play(+sp.getAttribute('data-start'), +sp.getAttribute('data-end')); return; }
       var r = el.getBoundingClientRect();
       player.play((e.clientX - r.left) / r.width * ex.duration);
     });
@@ -109,7 +119,7 @@
       '<figcaption>EMO-TAG output for a clip from the MELD test set. Press play, or click a span to hear it.</figcaption>';
     player.bindButton($('.ax-play', host));
     seekFrom($('.hv-stage', host), ex, player);
-    $$('.ax-line', host).forEach(function (l) { l.addEventListener('click', function () { player.play(+l.getAttribute('data-start')); }); });
+    $$('.ax-line', host).forEach(function (l) { l.addEventListener('click', function () { player.play(+l.getAttribute('data-start'), +l.getAttribute('data-end')); }); });
     wireMore(host);
     var head = $('.ax-head', host), time = $('.ax-time', host);
     player.listeners.push(function (t, playing) {
@@ -152,7 +162,8 @@
         if (m.kind === 'output') {
           outs += '<div class="ax-lines">' + m.spans.map(function (s) {
             var playable = s.start < ex.duration;
-            var label = '<span class="tok tok--ts">' + timing(s) + '</span> ' + esc(s.text) + ' <span class="hv-emo" style="background:' + col(s.emotion) + '">' + esc(s.emotion) + '</span>';
+            var times = m.name === 'Audio-Reasoner' ? 'Start ' + f2(s.start) + ' s · Finish ' + f2(s.end) + ' s' : timing(s);
+            var label = '<span class="tok tok--ts">' + times + '</span> ' + esc(s.text) + ' <span class="hv-emo" style="background:' + col(s.emotion) + '">' + esc(s.emotion) + '</span>';
             if (!playable) return '<div class="ax-line">' + label + ' · beyond clip</div>';
             return '<button type="button" class="ax-line" data-start="' + s.start + '" data-end="' + (s.end == null ? s.start : s.end) + '">' + label + '</button>';
           }).join('') + '</div><details><summary>Original model output</summary><div class="ax-raw">' + esc(m.output) + '</div></details>';
@@ -173,7 +184,7 @@
         '<div class="ax-outs">' + outs + '</div>';
       player.bindButton($('.ax-play', box));
       $$('.ax-stage, .ax-track', box).forEach(function (el) { seekFrom(el, ex, player); });
-      $$('.ax-line[data-start]', box).forEach(function (l) { l.addEventListener('click', function () { player.play(+l.getAttribute('data-start')); }); });
+      $$('.ax-line[data-start]', box).forEach(function (l) { l.addEventListener('click', function () { player.play(+l.getAttribute('data-start'), +l.getAttribute('data-end')); }); });
       wireMore(box);
       var head = $('.ax-head', box), time = $('.ax-time', box), bars = $$('.ax-bar', box);
       player.listeners.push(function (t, playing) {
