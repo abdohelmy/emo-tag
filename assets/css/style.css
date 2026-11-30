@@ -631,8 +631,6 @@ i.is-dashed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, trans
 .ax-stage .ax-wavewrap { height: 72px; }
 .ax-track { position: relative; height: 34px; border-radius: 6px; background: var(--bg-alt); cursor: pointer; }
 .ax-span { position: absolute; top: 3px; bottom: 3px; border-radius: 5px; color: #fff; font-size: .72rem; font-weight: 600; display: flex; align-items: center; padding: 0 .45rem; overflow: hidden; white-space: nowrap; text-shadow: 0 1px 1px rgba(0,0,0,.35); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
-.ax-span--timed { flex-direction: column; justify-content: center; padding: 0; line-height: 1.1; border-inline: 1px solid var(--surface); }
-.ax-span--timed small { font-size: clamp(.52rem, 1.4vw, .65rem); }
 .ax-span--top { bottom: 50%; } .ax-span--bottom { top: 50%; }
 .ax-span--top, .ax-span--bottom { font-size: .64rem; }
 .ax-span--whole { opacity: .8; background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,.22) 0 6px, transparent 6px 12px) !important; }

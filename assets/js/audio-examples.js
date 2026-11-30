@@ -78,6 +78,19 @@
   function timing(s) {
     return f2(s.start) + (s.end == null ? '' : '–' + f2(s.end)) + ' s' + (s.timingSource ? ' (' + s.timingSource + ' timing)' : '');
   }
+  function timelineSpans(model) {
+    if (model.name !== 'Audio-Flamingo-Next-Think') return model.spans;
+    var spans = [];
+    model.spans.forEach(function (span) {
+      var last = spans[spans.length - 1];
+      if (last && last.emotion === span.emotion && last.end === span.start && last.timingSource === span.timingSource) {
+        last.end = span.end;
+      } else {
+        spans.push(Object.assign({}, span));
+      }
+    });
+    return spans;
+  }
   function spanLine(s, k) {
     var long = s.tone.length > 230;
     var tone = long ? '<span class="ax-tone" data-full="' + esc(s.tone) + '">' + esc(s.tone.slice(0, 200).replace(/\s+\S*$/, '')) + '… </span><button type="button" class="ax-more">more</button>' : esc(s.tone);
@@ -143,17 +156,14 @@
         if (m.kind === 'label') {
           track = '<div class="ax-span ax-span--whole" style="left:0;width:100%;background:' + col(m.answer) + '" title="One label for the whole recording">' + esc(m.answer) + ' · whole recording</div>';
         } else {
-          var overlap = m.spans.some(function (a, x) { return m.spans.some(function (b, y) { return x < y && a.start < b.end && b.start < a.end; }); });
-          m.spans.forEach(function (s, k) {
+          var spans = timelineSpans(m);
+          var overlap = spans.some(function (a, x) { return spans.some(function (b, y) { return x < y && a.start < b.end && b.start < a.end; }); });
+          spans.forEach(function (s, k) {
             if (s.start >= ex.duration) return;
             var point = s.end == null;
             var width = point ? '4px' : ((Math.min(s.end, ex.duration) - s.start) / ex.duration * 100) + '%';
             var lane = overlap ? (k % 2 === 0 ? ' ax-span--top' : ' ax-span--bottom') : '';
             var caption = point ? '' : esc(s.emotion);
-            if (s.timingSource) {
-              lane += ' ax-span--timed';
-              caption += '<small>' + f2(s.start) + '–' + f2(s.end) + ' s</small>';
-            }
             track += '<div class="ax-span' + lane + '" data-start="' + s.start + '" data-end="' + (point ? s.start : s.end) + '" style="left:' + (s.start / ex.duration * 100) + '%;width:' + width + ';background:' + col(s.emotion) + (point ? ';padding:0' : '') + '" title="' +
               esc(s.emotion + ' · ' + timing(s) + ' — click to play') + '">' + caption + '</div>';
           });
@@ -169,9 +179,18 @@
             var playable = s.start < ex.duration;
             var times = m.name === 'Audio-Reasoner' ? 'Start ' + f2(s.start) + ' s · Finish ' + f2(s.end) + ' s' : timing(s);
             var label = '<span class="tok tok--ts">' + times + '</span> ' + esc(s.text) + ' <span class="hv-emo" style="background:' + col(s.emotion) + '">' + esc(s.emotion) + '</span>';
+            if (m.name === 'Audio-Flamingo-Next-Think') {
+              label = '<span class="tok tok--sp">[speech]</span> ' + esc(s.text) +
+                ' from <span class="tok tok--ts">&lt;|' + f2(s.start) + '|&gt;</span>s to <span class="tok tok--ts">&lt;|' + f2(s.end) + '|&gt;</span>s, ' +
+                '<span class="tok tok--emo">[emotion]</span> <span class="hv-emo" style="background:' + col(s.emotion) + '">' + esc(s.emotion) + '</span>';
+            }
             if (!playable) return '<div class="ax-line">' + label + ' · beyond clip</div>';
             return '<button type="button" class="ax-line" data-start="' + s.start + '" data-end="' + (s.end == null ? s.start : s.end) + '">' + label + '</button>';
-          }).join('') + '</div><details><summary>Original model output</summary><div class="ax-raw">' + esc(m.output) + '</div></details>';
+          }).join('') + '</div>';
+          if (m.spans.some(function (s) { return s.timingSource; })) {
+            outs += '<p class="muted small">The two anger utterances use Audio-Reasoner timing.</p>';
+          }
+          outs += '<details><summary>Original model output</summary><div class="ax-raw">' + esc(m.output) + '</div></details>';
         } else if (m.kind === 'label') {
           outs += '<details><summary>Model reasoning</summary>' + m.reasoning.split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
         } else {
