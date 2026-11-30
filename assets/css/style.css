@@ -640,6 +640,9 @@ i.is-dashed { background: repeating-linear-gradient(90deg, var(--c) 0 4px, trans
 .ax-out { border: 1px solid var(--border); border-radius: var(--radius); padding: .9rem 1rem; min-width: 0; }
 .ax-out header { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .ax-out h4 { margin: 0; font-size: .92rem; }
+.ax-raw { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .86rem; line-height: 1.6; }
+.ax-out { scroll-margin-top: 6rem; }
+.ax-output-link { display: block; font-size: .8rem; padding: .4rem 0; }
 .ax-pred { display: inline-flex; gap: .3rem; font-family: var(--mono); font-size: .72rem; }
 .ax-lines { display: grid; gap: .5rem; font-family: var(--mono); font-size: .76rem; line-height: 1.7; }
 .ax-lines .tok { font-size: .72rem; padding: .05rem .3rem; }

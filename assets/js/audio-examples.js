@@ -127,7 +127,9 @@
       var rows = '';
       ex.models.forEach(function (m) {
         var track = '';
-        if (m.kind === 'label') {
+        if (m.kind === 'output') {
+          track = '<a class="ax-output-link" href="#' + ex.id + '-output-' + ex.models.indexOf(m) + '">Read timestamps and emotions in model output ↓</a>';
+        } else if (m.kind === 'label') {
           track = '<div class="ax-span ax-span--whole" style="left:0;width:100%;background:' + col(m.answer) + '" title="One label for the whole recording">' + esc(m.answer) + ' · whole recording</div>';
         } else {
           var overlap = m.spans.some(function (a, x) { return m.spans.some(function (b, y) { return x < y && a.start < b.end && b.start < a.end; }); });
@@ -137,12 +139,15 @@
               esc(s.speaker + ' · ' + s.emotion + ' · ' + f2(s.start) + '–' + f2(s.end) + ' s — click to play') + '">' + esc(s.emotion) + '</div>';
           });
         }
-        rows += '<div class="ax-row"><div class="ax-lab">' + esc(m.name) + '<span class="ax-hit ax-hit--' + (m.hit ? 'yes' : 'no') + '">' + (m.hit ? '✓ finds “' + esc(ex.gold) + '”' : '✗ misses “' + esc(ex.gold) + '”') + '</span></div><div class="ax-track">' + track + '</div></div>';
+        var hit = typeof m.hit === 'boolean' ? '<span class="ax-hit ax-hit--' + (m.hit ? 'yes' : 'no') + '">' + (m.hit ? '✓ finds “' + esc(ex.gold) + '”' : '✗ misses “' + esc(ex.gold) + '”') + '</span>' : '';
+        rows += '<div class="ax-row"><div class="ax-lab">' + esc(m.name) + hit + '</div><div' + (m.kind === 'output' ? '' : ' class="ax-track"') + '>' + track + '</div></div>';
       });
       var outs = '';
       ex.models.forEach(function (m) {
-        outs += '<article class="ax-out"><header><h4>' + esc(m.name) + '</h4><span class="ax-pred">' + m.predicted.map(function (e) { return '<span class="hv-emo" style="background:' + col(e) + '">' + esc(e) + '</span>'; }).join(' ') + '</span></header>';
-        if (m.kind === 'label') {
+        outs += '<article class="ax-out" id="' + ex.id + '-output-' + ex.models.indexOf(m) + '"><header><h4>' + esc(m.name) + '</h4><span class="ax-pred">' + m.predicted.map(function (e) { return '<span class="hv-emo" style="background:' + col(e) + '">' + esc(e) + '</span>'; }).join(' ') + '</span></header>';
+        if (m.kind === 'output') {
+          outs += '<div class="ax-raw">' + esc(m.output) + '</div>';
+        } else if (m.kind === 'label') {
           outs += '<details><summary>Model reasoning</summary>' + m.reasoning.split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</details>';
         } else {
           outs += '<div class="ax-lines">' + m.spans.map(spanLine).join('') + '</div>';
